@@ -1,5 +1,5 @@
 # Frontend Dockerfile - Production
-FROM node:22-alpine AS base
+FROM node:24.23.0-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps

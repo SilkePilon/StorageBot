@@ -28,7 +28,7 @@ export function initializeSocket(httpServer: HttpServer): Server {
     }
 
     try {
-      const decoded = jwt.verify(token, config.jwt.secret) as { userId: string };
+      const decoded = jwt.verify(token, config.jwt.secret, { algorithms: ['HS256'] }) as { userId: string };
       socket.userId = decoded.userId;
       next();
     } catch (error) {
