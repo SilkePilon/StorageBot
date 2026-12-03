@@ -7,7 +7,7 @@ import { prisma } from '../lib/prisma.js';
 import { config } from '../config/index.js';
 import { authMiddleware, AuthRequest } from '../middleware/auth.js';
 
-const JWT_OPTIONS: SignOptions = { expiresIn: config.jwt.expiresIn as jwt.SignOptions['expiresIn'] };
+const JWT_OPTIONS: SignOptions = { algorithm: 'HS256', expiresIn: config.jwt.expiresIn as jwt.SignOptions['expiresIn'] };
 
 const router = Router();
 
